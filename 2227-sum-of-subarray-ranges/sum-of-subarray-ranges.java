@@ -11,7 +11,6 @@ class Solution {
                 sum += (max - min);
             }
         }
-
         return sum;
     }
 }
