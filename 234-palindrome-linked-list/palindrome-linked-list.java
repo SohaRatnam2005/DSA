@@ -10,24 +10,37 @@
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
-        Stack<Integer> stack = new Stack<>();
-        ListNode current = head ;
-        while(current != null ){
-            stack.push(current.val);
-            current = current.next ;
-
+        if (head == null || head.next == null) {
+            return true;
         }
-
-        current = head;
-        while(current != null){
-            if( current.val != stack.pop()){
+        ListNode slow = head ;
+        ListNode fast = head ;
+        while(fast.next != null && fast.next.next != null){
+            slow = slow.next ;
+            fast = fast.next.next ;
+        }
+        ListNode secondHead = reverse(slow.next);
+        ListNode firstHead = head ;
+        while(secondHead != null ){
+            if(secondHead.val != firstHead.val){
                 return false ;
             }
-            current = current.next ;
+            firstHead = firstHead.next ;
+            secondHead = secondHead.next ;
         }
+        return true ;
 
-
-return true ;
-        
     }
-}
+    private ListNode reverse(ListNode head){
+        ListNode prev = null ;
+        ListNode curr = head ;
+        while(curr != null ){
+            ListNode next = curr.next ;
+            curr.next = prev ;
+
+            prev = curr ;
+            curr = next ;
+        }
+    return prev ;
+    } 
+    }
